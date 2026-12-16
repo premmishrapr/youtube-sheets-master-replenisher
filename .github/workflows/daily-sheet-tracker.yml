@@ -1,0 +1,69 @@
+name: Daily YouTube Sheets Tracker
+
+on:
+  schedule:
+    # Runs daily at 04:00 UTC (09:30 AM IST)
+    - cron: "0 4 * * *"
+  workflow_dispatch:
+    inputs:
+      min_pending:
+        description: "Minimum Pending rows threshold before refilling"
+        required: false
+        default: "5"
+        type: string
+      refill_count:
+        description: "Number of new topics to append when below threshold"
+        required: false
+        default: "30"
+        type: string
+      dry_run:
+        description: "Check sheets and generate topics without writing to Google Sheets"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: daily-youtube-sheets-tracker
+  cancel-in-progress: false
+
+jobs:
+  track-and-replenish:
+    name: Check and Replenish YouTube Topic Sheets
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run YouTube Sheets Master Replenisher
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+          SHEET_ID_WONDERTALE_KIDS: ${{ secrets.SHEET_ID_WONDERTALE_KIDS }}
+          SHEET_ID_LEX_INDIA: ${{ secrets.SHEET_ID_LEX_INDIA }}
+          SHEET_ID_EARTH_616_EXPLAINED: ${{ secrets.SHEET_ID_EARTH_616_EXPLAINED }}
+          SHEET_ID_THE_REDACTED_FILES: ${{ secrets.SHEET_ID_THE_REDACTED_FILES }}
+          MIN_PENDING: ${{ github.event.inputs.min_pending || '5' }}
+          REFILL_COUNT: ${{ github.event.inputs.refill_count || '30' }}
+          DRY_RUN: ${{ github.event.inputs.dry_run || 'false' }}
+        run: |
+          ARGS=(--config channels.json --min-pending "$MIN_PENDING" --refill-count "$REFILL_COUNT")
+          if [ "$DRY_RUN" = "true" ]; then
+            ARGS+=(--dry-run)
+          fi
+          python replenish_all_sheets.py "${ARGS[@]}"

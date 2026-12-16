@@ -1,0 +1,92 @@
+{
+  "min_pending_threshold": 5,
+  "refill_count": 30,
+  "channels": [
+    {
+      "channel_name": "WonderTale Kids",
+      "handle": "@WonderTaleKidsShorts",
+      "spreadsheet_id_env": "SHEET_ID_WONDERTALE_KIDS",
+      "tab_name": "Stories Queue",
+      "title_column": "Title",
+      "niche": "Child-friendly animated moral stories for US English YouTube Shorts (36-45 seconds)",
+      "tone_and_rules": "Warm, gentle, joyful, 100% child-safe moral stories with concrete visual props (apple basket, acorn, glowing sprout, lantern, star, picnic blanket). Series must be one of: Woodland Friends, Cozy Cottage Tales, Magic Woods Fables, Starry Night Tales. Characters must be 2 or 3 comma-separated keys from: fox_cub, little_bear, wise_owl, sunny_bunny, star_buddy. Setting must be one of: sunny_meadow, starry_night, cozy_cottage, magic_woods.",
+      "columns": [
+        "Sr. No.",
+        "Series",
+        "Title",
+        "Moral",
+        "Characters",
+        "Setting",
+        "Status",
+        "Notes",
+        "YouTube_ID",
+        "YouTube_URL",
+        "Published_At"
+      ]
+    },
+    {
+      "channel_name": "Lex India",
+      "handle": "@lexindia.daily",
+      "spreadsheet_id_env": "SHEET_ID_LEX_INDIA",
+      "tab_name": "Long-Form Topics",
+      "title_column": "Topic / Subject",
+      "niche": "Indian Constitutional Law, BNSS/BNS Criminal Law, Citizen Rights, and Judicial System long-form YouTube videos (6-10 minutes)",
+      "tone_and_rules": "Authoritative, practical, easy-to-understand Indian legal education for citizens, UPSC/CLAT aspirants, and law students. Category from: Constitutional Law, Criminal Law, Citizen Rights, Judicial System. Target Duration like '7-8 min' or '8-9 min'. Include exact Indian Constitution Articles / BNSS / BNS / landmark SC judgments in 'Core Sections / Articles Covered'. Format 'Video Hook & 5-Step Chapter Outline' as: 'Hook: ... 1. ... 2. ... 3. ... 4. ... 5. ...'. Alternate Publish Day between Wednesday and Sunday.",
+      "columns": [
+        "Sr. No.",
+        "Topic / Subject",
+        "Category",
+        "Target Duration",
+        "SEO YouTube Title",
+        "Core Sections / Articles Covered",
+        "Video Hook & 5-Step Chapter Outline",
+        "Thumbnail Text Idea",
+        "Related Short to Link",
+        "Publish Day",
+        "Status"
+      ]
+    },
+    {
+      "channel_name": "Earth-616-Explained",
+      "handle": "@Earth616Explained",
+      "spreadsheet_id_env": "SHEET_ID_EARTH_616_EXPLAINED",
+      "tab_name": "Shorts Topics",
+      "title_column": "Topic",
+      "niche": "Marvel Comics Earth-616 multi-part story arcs, cosmic events, villain origins, and iconic battles for YouTube Shorts",
+      "tone_and_rules": "Group the 30 topics into 5 or 6 cohesive multi-part Marvel comic arcs (4 to 6 parts per Series Name, e.g. 'Part 1 of 5', 'Part 2 of 5', etc.) with hook-driven 'Topic' titles, accurate comic 'Year', 'Category' (e.g. Cosmic Saga, Villain Origin, Avengers Arc, X-Men Saga), crisp 'Notes' with key comic beats, and comma-separated 'Primary Characters'.",
+      "columns": [
+        "Sr. No.",
+        "Series Name",
+        "Part",
+        "Topic",
+        "Category",
+        "Year",
+        "Status",
+        "Notes",
+        "Primary Characters",
+        "YouTube_ID",
+        "YouTube_URL",
+        "Published_At"
+      ]
+    },
+    {
+      "channel_name": "The Redacted Files",
+      "handle": "@TheRedactedFiles",
+      "spreadsheet_id_env": "SHEET_ID_THE_REDACTED_FILES",
+      "tab_name": "Shorts Topics",
+      "title_column": "Case Name",
+      "niche": "Declassified military operations, Cold War espionage, high-stakes heists, aviation/maritime mysteries, and historical turning points for YouTube Shorts",
+      "tone_and_rules": "Historically verified, high-tension storytelling with concrete dates, locations, and twists. 'Category / Region' formatted like 'Espionage / Cold War' or 'Naval Warfare / Atlantic'. 'Core Mystery / Operation' summarizes the setup in 1 punchy sentence; 'Key Twist & Verified Outcome' gives the factual resolution in 1 punchy sentence; 'Video Hook / Angle' gives a high-retention opening hook line.",
+      "columns": [
+        "Sr. No.",
+        "Case Name",
+        "Year",
+        "Category / Region",
+        "Core Mystery / Operation",
+        "Key Twist & Verified Outcome",
+        "Video Hook / Angle",
+        "Status"
+      ]
+    }
+  ]
+}
